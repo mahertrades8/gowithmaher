@@ -59,7 +59,7 @@ export function HeroSection({ onPrimaryAction }: HeroSectionProps) {
                 {!imgError ? (
                   <img
                     src={COACH_PORTRAIT_URL}
-                    alt="صورة الكابتن ماهر — GO WITH MAHER"
+                    alt="صورة كوتش ماهر — GO WITH MAHER"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
                     className="h-full w-full object-cover object-center"

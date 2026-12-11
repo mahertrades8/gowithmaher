@@ -37,7 +37,7 @@ const INITIAL_VALUES: FormValues = {
 
 function buildWhatsAppUrl(data: FormValues, packageLabel: string): string {
   const message = [
-    'مرحباً كابتن ماهر، قمت بالتسجيل عبر صفحة GO WITH MAHER وهذه بياناتي:',
+    'مرحباً كوتش ماهر، قمت بالتسجيل عبر صفحة GO WITH MAHER وهذه بياناتي:',
     `الاسم الكامل: ${data.name}`,
     `العمر: ${data.age}`,
     `الجنسية: ${data.nationality}`,
@@ -173,7 +173,7 @@ export function RegistrationForm({
             سجل بياناتك وابدأ بخطة واضحة
           </h2>
           <p className="mt-3 text-base text-slate-300">
-            عبّئ بياناتك بالأسفل وسنجهز لك رسالة واتساب مباشرة للتواصل والبدء مع الكابتن ماهر.
+            عبّئ بياناتك بالأسفل وسنجهز لك رسالة واتساب مباشرة للتواصل والبدء مع كوتش ماهر.
           </p>
         </div>
 
