@@ -1,0 +1,6 @@
+{
+  "name": "GO WITH MAHER • نظام + مدرب",
+  "description": "نظام متكامل يساعدك تتعلم وتفهم وتوظف الذكاء الاصطناعي في عالم التداول والأسواق المالية، مع مدرب يتابعك خطوة بخطوة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
