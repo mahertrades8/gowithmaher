@@ -123,11 +123,11 @@ export function RegistrationForm({
       name: cleaned.name,
       age: cleaned.age,
       nationality: cleaned.nationality,
-      phone: cleaned.phone,
       experience: cleaned.experience,
+      phone: cleaned.phone,
       package: packageLabel,
       country: cleaned.nationality,
-      source: 'GO WITH MAHER - Landing Page',
+      source: 'GO WITH MAHER',
       date: new Date().toISOString(),
     });
 
@@ -135,8 +135,9 @@ export function RegistrationForm({
       await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
+        keepalive: true,
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+          'Content-Type': 'application/x-www-form-urlencoded',
         },
         body: payload.toString(),
       });
