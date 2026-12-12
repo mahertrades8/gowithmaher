@@ -1,12 +1,8 @@
 import { Check } from 'lucide-react';
-import {
-  TRADING_PACKAGES,
-  type PackageId,
-  type SelectedMembershipId,
-} from '../data/coachingData';
+import { TRADING_PACKAGES, type PackageId } from '../data/coachingData';
 
 interface PackagesSectionProps {
-  selectedPackage: SelectedMembershipId;
+  selectedPackage: PackageId;
   onSelectPackage: (pkgId: PackageId) => void;
 }
 

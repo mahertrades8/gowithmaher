@@ -1,7 +1,4 @@
 export type PackageId = 'connect' | 'create' | 'complete';
-export type SelectedMembershipId = PackageId | 'help';
-
-export const HELP_PACKAGE_LABEL = 'أحتاج كوتش ماهر يساعدني بالاختيار';
 
 export interface TradingPackage {
   id: PackageId;

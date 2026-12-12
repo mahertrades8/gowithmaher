@@ -3,15 +3,14 @@ import { AlertCircle, CheckCircle2, Loader2, MessageCircle, RotateCcw } from 'lu
 import {
   EXPERIENCE_OPTIONS,
   GOOGLE_SCRIPT_URL,
-  HELP_PACKAGE_LABEL,
   TRADING_PACKAGES,
   WHATSAPP_NUMBER,
-  type SelectedMembershipId,
+  type PackageId,
 } from '../data/coachingData';
 
 interface RegistrationFormProps {
-  selectedPackage: SelectedMembershipId;
-  onPackageChange: (pkgId: SelectedMembershipId) => void;
+  selectedPackage: PackageId;
+  onPackageChange: (pkgId: PackageId) => void;
 }
 
 interface FormValues {
@@ -59,11 +58,9 @@ export function RegistrationForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SubmittedData | null>(null);
 
-  const packageLabel =
-    selectedPackage === 'help'
-      ? HELP_PACKAGE_LABEL
-      : (TRADING_PACKAGES.find((p) => p.id === selectedPackage) ?? TRADING_PACKAGES[2])
-          .selectValue;
+  const packageLabel = (
+    TRADING_PACKAGES.find((p) => p.id === selectedPackage) ?? TRADING_PACKAGES[2]
+  ).selectValue;
 
   const handleChange = (field: keyof FormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -393,10 +390,9 @@ export function RegistrationForm({
                   id="reg-package"
                   name="package"
                   value={selectedPackage}
-                  onChange={(e) => onPackageChange(e.target.value as SelectedMembershipId)}
+                  onChange={(e) => onPackageChange(e.target.value as PackageId)}
                   className="w-full rounded-xl border border-white/15 bg-[#0f0a1e] px-4 py-3.5 text-sm font-bold text-white outline-none transition-colors focus:border-[#a855f7]"
                 >
-                  <option value="help">{HELP_PACKAGE_LABEL}</option>
                   {TRADING_PACKAGES.map((pkg) => (
                     <option key={pkg.id} value={pkg.id}>
                       {pkg.selectValue}

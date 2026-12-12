@@ -6,10 +6,10 @@ import { PackagesSection } from './components/PackagesSection';
 import { RegistrationForm } from './components/RegistrationForm';
 import { StorySection } from './components/StorySection';
 import { SystemStepsSection } from './components/SystemStepsSection';
-import type { PackageId, SelectedMembershipId } from './data/coachingData';
+import type { PackageId } from './data/coachingData';
 
 export default function App() {
-  const [selectedPackage, setSelectedPackage] = useState<SelectedMembershipId>('help');
+  const [selectedPackage, setSelectedPackage] = useState<PackageId>('complete');
 
   const scrollToRegister = () => {
     const el = document.getElementById('register');
