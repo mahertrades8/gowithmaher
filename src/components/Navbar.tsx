@@ -7,9 +7,9 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '#story', label: 'القصّة' },
-  { href: '#system', label: 'النظام' },
+  { href: '#how-we-work', label: 'كيف نعمل معاً' },
   { href: '#testimonials', label: 'تجارب المتدربين' },
-  { href: '#register', label: 'احجز مكالمتك' },
+  { href: '#faq', label: 'الأسئلة الشائعة' },
 ];
 
 export function Navbar({ onStartClick }: NavbarProps) {

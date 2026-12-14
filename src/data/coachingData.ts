@@ -9,7 +9,14 @@ export interface StoryMilestone {
   title: string;
   highlight?: string;
   description: string;
+  note?: string;
   countries?: string[];
+}
+
+export interface WorkStep {
+  number: string;
+  title: string;
+  description: string;
 }
 
 export interface TestimonialItem {
@@ -20,6 +27,12 @@ export interface TestimonialItem {
   image: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const COACH_PORTRAIT_URL =
   '/assets/aistudio/photo_2026-09-21_09-29-53_4ccab701.jpg';
 
@@ -27,6 +40,9 @@ export const GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbxhoi739nd5Zra-D3J8rWjDrltzVXYseVNIBgkz9AxKxtTJ28azsiTVmof6qyMvXiN8jw/exec';
 
 export const WHATSAPP_NUMBER = '9647733560361';
+
+export const RISK_DISCLAIMER_TEXT =
+  'تنويه: التداول في الأسواق المالية ينطوي على مخاطر وقد لا يناسب جميع المستثمرين. النتائج المعروضة هي تجارب فردية ولا تُعد ضماناً لأرباح مستقبلية.';
 
 export const STORY_MILESTONES: StoryMilestone[] = [
   {
@@ -46,6 +62,7 @@ export const STORY_MILESTONES: StoryMilestone[] = [
     title: 'أول نتيجة حقيقية',
     highlight: '$150 → $1750',
     description: 'تحويل 150$ إلى 1750$ خلال شهرين بعد تدريب من الصفر لمدة شهر.',
+    note: '(تجربة فردية ضمن خطة إدارة مخاطر منضبطة وليست نتيجة مضمونة للجميع)',
   },
   {
     number: '04.',
@@ -82,6 +99,27 @@ export const SYSTEM_PILLARS: SystemPillar[] = [
   },
 ];
 
+export const HOW_WE_WORK_STEPS: WorkStep[] = [
+  {
+    number: '01.',
+    title: 'تقييم وضعك وهدفك في مكالمة استشارية',
+    description:
+      'نراجع مستواك الحالي، وقتك المتاح، وهدفك المالي لنرسم نقطة البداية الأنسب لظروفك دون عشوائية.',
+  },
+  {
+    number: '02.',
+    title: 'بناء خطة تداول وعمل واضحة مدعومة بأدوات ذكية',
+    description:
+      'نجهز لك خطة منظمة تجمع بين فهم السوق وإدارة المخاطر وتوظيف الأدوات الذكية في قراءة الفرص بوضوح.',
+  },
+  {
+    number: '03.',
+    title: 'متابعة أسبوعية وتطبيق عملي خطوة بخطوة',
+    description:
+      'نرافقك بالتطبيق العملي والمراجعة المستمرة لتصحيح الأخطاء وتطوير انضباطك وقرارك أمام الشارت.',
+  },
+];
+
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'yara',
@@ -89,7 +127,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     badge: 'تجاوز التردد',
     summary:
       'يارا: تجاوزت التردد والخوف في البداية، ومع وضع خطة عمل واضحة والمتابعة المستمرة بدأت تنجز وتلاحظ فرقاً حقيقياً.',
-    image: '/assets/aistudio/_____9d8714e9.PNG',
+    image: '/assets/testimonials/yara.webp',
   },
   {
     id: 'batoul',
@@ -97,7 +135,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     badge: 'الصبر وتأكيد الدخول',
     summary:
       'بتول: انتقلت من الاستعجال في الصفقات خاصة مع حركة الذهب السريعة إلى انتظار تأكيد الدخول والالتزام بوقف الخسارة وإدارة رأس المال.',
-    image: '/assets/aistudio/_____baf64f73.PNG',
+    image: '/assets/testimonials/batoul.webp',
   },
   {
     id: 'tuqa',
@@ -105,7 +143,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     badge: 'الانضباط النفسي',
     summary:
       'تقى: التبسيط والمتابعة خطوة بخطوة غيّرا نفسيتها قبل النتائج، فأصبحت أكثر التزاماً وانضباطاً برأس المال بعيداً عن العشوائية.',
-    image: '/assets/aistudio/____e712ac69.PNG',
+    image: '/assets/testimonials/tuqa.webp',
   },
   {
     id: 'rabie',
@@ -113,7 +151,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     badge: 'إدارة رأس المال',
     summary:
       'ربيع: تغلّب على الخوف من إدارة رأس المال بفضل المتابعة اليومية الدقيقة، وأصبح يعرف متى يدخل السوق ومتى يخرج بأرباح.',
-    image: '/assets/aistudio/_____eb2d7255.PNG',
+    image: '/assets/testimonials/rabie.webp',
   },
   {
     id: 'yola',
@@ -121,7 +159,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     badge: 'الهدوء أمام الشارت',
     summary:
       'يولا: تخلّصت من التشتت وكثرة المعلومات المتضاربة، وأصبحت أكثر هدوءاً والتزاماً بالخطة وإدارة المخاطر أمام الشارت.',
-    image: '/assets/aistudio/_____5421630d.PNG',
+    image: '/assets/testimonials/yola.webp',
   },
   {
     id: 'alaa',
@@ -129,7 +167,28 @@ export const TESTIMONIALS: TestimonialItem[] = [
     badge: 'نتائج عملية',
     summary:
       'علاء: ضبط نفسيته والتزامه بالخطة بعد تخبّط البدايات، وبدأ يحقق نتائج عملية منظمة على الذهب (XAU/USD) بفضل المتابعة المستمرة.',
-    image: '/assets/aistudio/_____d9d86820.PNG',
+    image: '/assets/testimonials/alaa.webp',
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'prior-experience',
+    question: 'هل أحتاج خبرة سابقة في التداول؟',
+    answer:
+      'لا، نبدأ معك من الأساسيات وحتى فهم حركة السوق وإدارة رأس المال بخطة واضحة.',
+  },
+  {
+    id: 'starting-capital',
+    question: 'كم رأس المال المناسب للبدء؟',
+    answer:
+      'يعتمد على هدفك وخطتك، ونحدد معك المبلغ الأنسب لوضعك خلال المكالمة الاستشارية.',
+  },
+  {
+    id: 'training-followup',
+    question: 'كيف تتم المتابعة والتدريب؟',
+    answer:
+      'عبر جلسات تدريبية منظمة ومتابعة مستمرة لتصحيح الأخطاء وتطوير القرار أمام الشارت.',
   },
 ];
 

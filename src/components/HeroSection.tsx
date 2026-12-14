@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowDownLeft, TrendingUp } from 'lucide-react';
-import { COACH_PORTRAIT_URL } from '../data/coachingData';
+import { ArrowDownLeft, Info, TrendingUp } from 'lucide-react';
+import { COACH_PORTRAIT_URL, RISK_DISCLAIMER_TEXT } from '../data/coachingData';
 
 interface HeroSectionProps {
   onPrimaryAction: () => void;
@@ -10,7 +10,7 @@ export function HeroSection({ onPrimaryAction }: HeroSectionProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section id="top" className="relative pt-10 pb-16 md:pt-16 md:pb-24">
+    <section id="top" className="relative pt-10 pb-14 md:pt-16 md:pb-20">
       <div className="mx-auto max-w-[1120px] px-5 md:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           {/* Content column */}
@@ -61,6 +61,8 @@ export function HeroSection({ onPrimaryAction }: HeroSectionProps) {
                     src={COACH_PORTRAIT_URL}
                     alt="صورة كوتش ماهر — GO WITH MAHER"
                     referrerPolicy="no-referrer"
+                    fetchPriority="high"
+                    decoding="async"
                     onError={() => setImgError(true)}
                     className="h-full w-full object-cover object-center"
                   />
@@ -83,6 +85,15 @@ export function HeroSection({ onPrimaryAction }: HeroSectionProps) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Risk Disclaimer below Hero */}
+        <div
+          role="note"
+          className="mt-10 flex items-start gap-3 rounded-2xl border border-white/10 bg-[#130b24]/80 px-5 py-4 text-xs leading-relaxed text-slate-300 sm:items-center sm:text-sm"
+        >
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c4b5fd] sm:mt-0" aria-hidden="true" />
+          <p>{RISK_DISCLAIMER_TEXT}</p>
         </div>
       </div>
     </section>

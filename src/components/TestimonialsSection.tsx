@@ -93,6 +93,7 @@ export function TestimonialsSection({ onBookCall }: TestimonialsSectionProps) {
                       alt={`شهادة وتجربة ${item.name} في التدريب مع كوتش ماهر`}
                       referrerPolicy="no-referrer"
                       loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
                       }

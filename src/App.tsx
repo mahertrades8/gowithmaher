@@ -1,5 +1,7 @@
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { Navbar } from './components/Navbar';
 import { RegistrationForm } from './components/RegistrationForm';
 import { StorySection } from './components/StorySection';
@@ -21,7 +23,9 @@ export default function App() {
         <HeroSection onPrimaryAction={scrollToRegister} />
         <StorySection />
         <SystemStepsSection />
+        <HowWeWorkSection />
         <TestimonialsSection onBookCall={scrollToRegister} />
+        <FaqSection />
         <RegistrationForm />
         <Footer />
       </main>

@@ -36,6 +36,11 @@ export function StorySection() {
                 <p className="mt-3 text-base leading-relaxed text-slate-300">
                   {item.description}
                 </p>
+                {item.note && (
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-400">
+                    {item.note}
+                  </p>
+                )}
               </div>
 
               {item.countries && (

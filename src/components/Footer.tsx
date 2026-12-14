@@ -15,11 +15,14 @@ export function Footer() {
           <a href="#story" className="transition-colors hover:text-white">
             القصّة
           </a>
-          <a href="#system" className="transition-colors hover:text-white">
-            النظام
+          <a href="#how-we-work" className="transition-colors hover:text-white">
+            كيف نعمل معاً
           </a>
           <a href="#testimonials" className="transition-colors hover:text-white">
             تجارب المتدربين
+          </a>
+          <a href="#faq" className="transition-colors hover:text-white">
+            الأسئلة الشائعة
           </a>
           <a href="#register" className="transition-colors hover:text-white">
             احجز مكالمتك

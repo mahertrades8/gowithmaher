@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, MessageCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, Loader2, MessageCircle } from 'lucide-react';
 import {
   BUDGET_OPTIONS,
   EXPERIENCE_OPTIONS,
   GOOGLE_SCRIPT_URL,
+  RISK_DISCLAIMER_TEXT,
   WHATSAPP_NUMBER,
 } from '../data/coachingData';
 
@@ -131,8 +132,8 @@ export function RegistrationForm() {
     const ageNum = Number(values.age);
     if (!values.age.trim()) {
       nextErrors.age = 'يرجى إدخال العمر.';
-    } else if (Number.isNaN(ageNum) || ageNum < 16 || ageNum > 85) {
-      nextErrors.age = 'يرجى إدخال عمر صحيح بين 16 و 85.';
+    } else if (Number.isNaN(ageNum) || ageNum < 18 || ageNum > 85) {
+      nextErrors.age = 'يرجى إدخال عمر صحيح (الحد الأدنى 18 سنة).';
     }
 
     if (!values.nationality.trim()) {
@@ -354,7 +355,7 @@ export function RegistrationForm() {
                     name="age"
                     type="number"
                     required
-                    min={16}
+                    min={18}
                     max={85}
                     placeholder="مثال: 27"
                     value={values.age}
@@ -384,7 +385,7 @@ export function RegistrationForm() {
                     name="nationality"
                     type="text"
                     required
-                    placeholder="مثال: عراقي، سعودي، أردني..."
+                    placeholder="مثال: سوري، عراقي، أردني..."
                     value={values.nationality}
                     onChange={(e) => handleChange('nationality', e.target.value)}
                     aria-invalid={Boolean(errors.nationality)}
@@ -539,6 +540,15 @@ export function RegistrationForm() {
               </button>
             </form>
           )}
+        </div>
+
+        {/* Risk Disclaimer below Registration Form */}
+        <div
+          role="note"
+          className="mx-auto mt-6 flex max-w-[640px] items-start gap-3 rounded-2xl border border-white/10 bg-[#130b24]/80 px-5 py-4 text-xs leading-relaxed text-slate-300 sm:items-center"
+        >
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c4b5fd] sm:mt-0" aria-hidden="true" />
+          <p>{RISK_DISCLAIMER_TEXT}</p>
         </div>
       </div>
     </section>
