@@ -122,12 +122,12 @@ export const HOW_WE_WORK_STEPS: WorkStep[] = [
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'yara',
-    name: 'يارا',
-    badge: 'تجاوز التردد',
+    id: 'yola',
+    name: 'يولا',
+    badge: 'الهدوء أمام الشارت والانضباط',
     summary:
-      'يارا: تجاوزت التردد والخوف في البداية، ومع وضع خطة عمل واضحة والمتابعة المستمرة بدأت تنجز وتلاحظ فرقاً حقيقياً.',
-    image: '/assets/testimonials/yara.webp',
+      'يولا: تخلّصت من التشتت وكثرة المعلومات المتضاربة، وأصبحت أكثر هدوءاً والتزاماً بالخطة وإدارة المخاطر أمام الشارت.',
+    image: '/assets/testimonials/yola.webp',
   },
   {
     id: 'batoul',
@@ -154,12 +154,12 @@ export const TESTIMONIALS: TestimonialItem[] = [
     image: '/assets/testimonials/rabie.webp',
   },
   {
-    id: 'yola',
-    name: 'يولا',
-    badge: 'الهدوء أمام الشارت',
+    id: 'yara',
+    name: 'يارا',
+    badge: 'تجاوز التردد',
     summary:
-      'يولا: تخلّصت من التشتت وكثرة المعلومات المتضاربة، وأصبحت أكثر هدوءاً والتزاماً بالخطة وإدارة المخاطر أمام الشارت.',
-    image: '/assets/testimonials/yola.webp',
+      'يارا: تجاوزت التردد والخوف في البداية، ومع وضع خطة عمل واضحة والمتابعة المستمرة بدأت تنجز وتلاحظ فرقاً حقيقياً.',
+    image: '/assets/testimonials/yara.webp',
   },
   {
     id: 'alaa',
