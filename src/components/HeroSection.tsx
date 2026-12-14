@@ -39,14 +39,14 @@ export function HeroSection({ onPrimaryAction }: HeroSectionProps) {
                 onClick={onPrimaryAction}
                 className="min-h-[52px] rounded-full bg-[#22c55e] px-8 py-3.5 text-base font-black text-[#08060e] transition-opacity duration-150 hover:opacity-92 cursor-pointer whitespace-nowrap shrink-0"
               >
-                ابدأ الآن وسجل بياناتك
+                احجز مكالمتك الاستشارية الآن
               </button>
 
               <a
-                href="#packages"
+                href="#testimonials"
                 className="inline-flex min-h-[44px] items-center gap-2 text-base font-bold text-slate-200 transition-colors duration-150 hover:text-[#22c55e] whitespace-nowrap shrink-0"
               >
-                <span>استعرض الباقات</span>
+                <span>شاهد تجارب المتدربين</span>
                 <ArrowDownLeft className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

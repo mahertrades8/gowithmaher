@@ -18,11 +18,11 @@ export function Footer() {
           <a href="#system" className="transition-colors hover:text-white">
             النظام
           </a>
-          <a href="#packages" className="transition-colors hover:text-white">
-            الباقات
+          <a href="#testimonials" className="transition-colors hover:text-white">
+            تجارب المتدربين
           </a>
           <a href="#register" className="transition-colors hover:text-white">
-            سجل الآن
+            احجز مكالمتك
           </a>
         </div>
       </div>

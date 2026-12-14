@@ -1,19 +1,3 @@
-export type PackageId = 'connect' | 'create' | 'complete';
-
-export interface TradingPackage {
-  id: PackageId;
-  name: string;
-  price: string;
-  selectValue: string;
-  description: string;
-  featured: boolean;
-  featuredLabel?: string;
-  features: string[];
-  result: string;
-  billingNote: string;
-  ctaLabel: string;
-}
-
 export interface SystemPillar {
   number: string;
   title: string;
@@ -26,6 +10,14 @@ export interface StoryMilestone {
   highlight?: string;
   description: string;
   countries?: string[];
+}
+
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  badge: string;
+  summary: string;
+  image: string;
 }
 
 export const COACH_PORTRAIT_URL =
@@ -90,64 +82,54 @@ export const SYSTEM_PILLARS: SystemPillar[] = [
   },
 ];
 
-export const TRADING_PACKAGES: TradingPackage[] = [
+export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'connect',
-    name: 'Go Connect',
-    price: '$349',
-    selectValue: 'Go Connect • $349',
-    description: 'للمبتدئ اللي بده يبلش من الصفر ويفهم صح',
-    featured: false,
-    features: [
-      'Go Library',
-      '3 استراتيجيات واضحة',
-      '2 مؤشرات',
-      '6 قنوات تعليم + تحليل',
-      '30 توصية بالشهر',
-      'GO Bell',
-    ],
-    result: 'تقرأ الشارت، تفهم الاتجاه، وتدخل صفقة بخطة',
-    billingNote: 'رسوم التأسيس $349 مرة واحدة وبعدها $170 شهرياً',
-    ctaLabel: 'اختر Go Connect',
+    id: 'yara',
+    name: 'يارا',
+    badge: 'تجاوز التردد',
+    summary:
+      'يارا: تجاوزت التردد والخوف في البداية، ومع وضع خطة عمل واضحة والمتابعة المستمرة بدأت تنجز وتلاحظ فرقاً حقيقياً.',
+    image: '/assets/aistudio/_____9d8714e9.PNG',
   },
   {
-    id: 'create',
-    name: 'Go Create',
-    price: '$999',
-    selectValue: 'Go Create • $999',
-    description: 'للي عنده أساس بسيط وبدو يسرّع ويتعمق أكتر',
-    featured: false,
-    features: [
-      'كل شي بـ Connect + Go Lab',
-      '4 استراتيجيات',
-      '3 مؤشرات',
-      '13 قناة',
-      '60 توصية بالشهر',
-      '60 يوم بدون اشتراك شهري',
-    ],
-    result: 'تبني أسلوبك الخاص وتدير صفقاتك بثقة أكبر',
-    billingNote: 'رسوم التأسيس $999 مرة واحدة وبعدها $170 شهرياً بعد 60 يوم مجاناً',
-    ctaLabel: 'اختر Go Create',
+    id: 'batoul',
+    name: 'بتول',
+    badge: 'الصبر وتأكيد الدخول',
+    summary:
+      'بتول: انتقلت من الاستعجال في الصفقات خاصة مع حركة الذهب السريعة إلى انتظار تأكيد الدخول والالتزام بوقف الخسارة وإدارة رأس المال.',
+    image: '/assets/aistudio/_____baf64f73.PNG',
   },
   {
-    id: 'complete',
-    name: 'Go Complete',
-    price: '$1699',
-    selectValue: 'Go Complete • $1699',
-    description: 'النظام الكامل: تتعلم + تفهم + توظف AI معك',
-    featured: true,
-    featuredLabel: '⭐️ الأكثر طلباً',
-    features: [
-      'كل شي بـ Create + GO AGENT حصري 24/7',
-      '5 استراتيجيات كاملة',
-      '6 مؤشرات احترافية',
-      '15 قناة',
-      '90 توصية بالشهر',
-      '90 يوم بدون اشتراك شهري',
-    ],
-    result: 'تداول بنظام كامل: انت بتفهم السوق، و AI بيساعدك تلاقي الفرص أسرع',
-    billingNote: 'رسوم التأسيس $1699 مرة واحدة وبعدها $170 شهرياً بعد 90 يوم مجاناً',
-    ctaLabel: 'اختر Go Complete',
+    id: 'tuqa',
+    name: 'تقى',
+    badge: 'الانضباط النفسي',
+    summary:
+      'تقى: التبسيط والمتابعة خطوة بخطوة غيّرا نفسيتها قبل النتائج، فأصبحت أكثر التزاماً وانضباطاً برأس المال بعيداً عن العشوائية.',
+    image: '/assets/aistudio/____e712ac69.PNG',
+  },
+  {
+    id: 'rabie',
+    name: 'ربيع',
+    badge: 'إدارة رأس المال',
+    summary:
+      'ربيع: تغلّب على الخوف من إدارة رأس المال بفضل المتابعة اليومية الدقيقة، وأصبح يعرف متى يدخل السوق ومتى يخرج بأرباح.',
+    image: '/assets/aistudio/_____eb2d7255.PNG',
+  },
+  {
+    id: 'yola',
+    name: 'يولا',
+    badge: 'الهدوء أمام الشارت',
+    summary:
+      'يولا: تخلّصت من التشتت وكثرة المعلومات المتضاربة، وأصبحت أكثر هدوءاً والتزاماً بالخطة وإدارة المخاطر أمام الشارت.',
+    image: '/assets/aistudio/_____5421630d.PNG',
+  },
+  {
+    id: 'alaa',
+    name: 'علاء',
+    badge: 'نتائج عملية',
+    summary:
+      'علاء: ضبط نفسيته والتزامه بالخطة بعد تخبّط البدايات، وبدأ يحقق نتائج عملية منظمة على الذهب (XAU/USD) بفضل المتابعة المستمرة.',
+    image: '/assets/aistudio/_____d9d86820.PNG',
   },
 ];
 
@@ -155,4 +137,11 @@ export const EXPERIENCE_OPTIONS = [
   'من الصفر',
   'خبرة بسيطة',
   'متداول',
+] as const;
+
+export const BUDGET_OPTIONS = [
+  'أقل من 500$',
+  '500$',
+  '1,000$',
+  'أكثر من 2,000$',
 ] as const;

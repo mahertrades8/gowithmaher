@@ -1,17 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, MessageCircle, RotateCcw } from 'lucide-react';
 import {
+  BUDGET_OPTIONS,
   EXPERIENCE_OPTIONS,
   GOOGLE_SCRIPT_URL,
-  TRADING_PACKAGES,
   WHATSAPP_NUMBER,
-  type PackageId,
 } from '../data/coachingData';
-
-interface RegistrationFormProps {
-  selectedPackage: PackageId;
-  onPackageChange: (pkgId: PackageId) => void;
-}
 
 interface FormValues {
   name: string;
@@ -19,10 +13,10 @@ interface FormValues {
   nationality: string;
   experience: string;
   phone: string;
+  budget: string;
 }
 
 interface SubmittedData extends FormValues {
-  packageLabel: string;
   whatsappUrl: string;
 }
 
@@ -32,35 +26,29 @@ const INITIAL_VALUES: FormValues = {
   nationality: '',
   experience: EXPERIENCE_OPTIONS[0],
   phone: '',
+  budget: '',
 };
 
-function buildWhatsAppUrl(data: FormValues, packageLabel: string): string {
+function buildWhatsAppUrl(data: FormValues): string {
   const message = [
-    'مرحباً كوتش ماهر، قمت بالتسجيل عبر صفحة GO WITH MAHER وهذه بياناتي:',
+    'مرحباً كوتش ماهر، قمت بالتسجيل عبر صفحة GO WITH MAHER لحجز المكالمة الاستشارية وهذه بياناتي:',
     `الاسم الكامل: ${data.name}`,
     `العمر: ${data.age}`,
     `الجنسية: ${data.nationality}`,
     `الخبرة: ${data.experience}`,
     `رقم الواتساب: ${data.phone}`,
-    `العضوية المهتم بها: ${packageLabel}`,
+    `الميزانية المخصصة: ${data.budget}`,
   ].join('\n');
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-export function RegistrationForm({
-  selectedPackage,
-  onPackageChange,
-}: RegistrationFormProps) {
+export function RegistrationForm() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<SubmittedData | null>(null);
-
-  const packageLabel = (
-    TRADING_PACKAGES.find((p) => p.id === selectedPackage) ?? TRADING_PACKAGES[2]
-  ).selectValue;
 
   const handleChange = (field: keyof FormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
@@ -97,6 +85,10 @@ export function RegistrationForm({
       nextErrors.phone = 'يرجى إدخال رقم واتساب صحيح مع رمز الدولة أو الرقم المحلي.';
     }
 
+    if (!values.budget) {
+      nextErrors.budget = 'يرجى اختيار الميزانية المخصصة للبدء.';
+    }
+
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -114,6 +106,7 @@ export function RegistrationForm({
       nationality: values.nationality.trim(),
       experience: values.experience,
       phone: values.phone.trim(),
+      budget: values.budget,
     };
 
     const payload = new URLSearchParams({
@@ -122,7 +115,7 @@ export function RegistrationForm({
       nationality: cleaned.nationality,
       experience: cleaned.experience,
       phone: cleaned.phone,
-      package: packageLabel,
+      budget: cleaned.budget,
       country: cleaned.nationality,
       source: 'GO WITH MAHER',
       date: new Date().toISOString(),
@@ -139,10 +132,9 @@ export function RegistrationForm({
         body: payload.toString(),
       });
 
-      const whatsappUrl = buildWhatsAppUrl(cleaned, packageLabel);
+      const whatsappUrl = buildWhatsAppUrl(cleaned);
       setSubmitted({
         ...cleaned,
-        packageLabel,
         whatsappUrl,
       });
     } catch {
@@ -165,9 +157,9 @@ export function RegistrationForm({
     <section id="register" className="border-t border-white/10 py-16 md:py-24">
       <div className="mx-auto max-w-[1120px] px-5 md:px-8">
         <div className="mx-auto max-w-[640px] text-center">
-          <p className="text-sm font-bold text-[#c4b5fd]">نموذج التسجيل</p>
+          <p className="text-sm font-bold text-[#c4b5fd]">حجز المكالمة الاستشارية</p>
           <h2 className="mt-2 text-[clamp(1.75rem,3.4vw,2.5rem)] font-black leading-[1.25] text-white">
-            سجل بياناتك وابدأ بخطة واضحة
+            احجز مكالمتك الاستشارية وابدأ بخطة واضحة
           </h2>
           <p className="mt-3 text-base text-slate-300">
             عبّئ بياناتك بالأسفل وسنجهز لك رسالة واتساب مباشرة للتواصل والبدء مع كوتش ماهر.
@@ -186,16 +178,17 @@ export function RegistrationForm({
                   <h3 className="text-xl font-black text-white">تم تسجيل بياناتك بنجاح</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-300">
                     شكراً لك يا {submitted.name}. الخطوة الأخيرة الآن هي الضغط على زر الواتساب
-                    بالأسفل لإرسال رسالتك الجاهزة والبدء مباشرة مع فريق GO WITH MAHER.
+                    بالأسفل لإرسال رسالتك الجاهزة وتأكيد موعد المكالمة الاستشارية مع فريق GO WITH
+                    MAHER.
                   </p>
                 </div>
               </div>
 
               <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="font-bold text-slate-400">العضوية المختارة</dt>
-                  <dd className="mt-0.5 font-extrabold text-[#facc15]">
-                    {submitted.packageLabel}
+                <div className="sm:col-span-2">
+                  <dt className="font-bold text-slate-400">الميزانية المخصصة</dt>
+                  <dd className="mt-0.5 font-extrabold text-[#facc15] tabular-nums">
+                    {submitted.budget}
                   </dd>
                 </div>
                 <div>
@@ -208,7 +201,7 @@ export function RegistrationForm({
                     {submitted.nationality} · {submitted.age} سنة
                   </dd>
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <dt className="font-bold text-slate-400">رقم الواتساب</dt>
                   <dd
                     dir="ltr"
@@ -268,7 +261,7 @@ export function RegistrationForm({
                 )}
               </div>
 
-              {/* Age & Nationality (.grid-2 responsive) */}
+              {/* Age & Nationality */}
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="reg-age" className="mb-2 block text-sm font-extrabold text-white">
@@ -378,29 +371,50 @@ export function RegistrationForm({
                 </div>
               </div>
 
-              {/* Package selector (auto-synced with PackagesSection) */}
-              <div className="mt-4">
-                <label
-                  htmlFor="reg-package"
-                  className="mb-2 block text-sm font-extrabold text-white"
-                >
-                  العضوية المهتم بها
-                </label>
-                <select
-                  id="reg-package"
-                  name="package"
-                  value={selectedPackage}
-                  onChange={(e) => onPackageChange(e.target.value as PackageId)}
-                  className="w-full rounded-xl border border-white/15 bg-[#0f0a1e] px-4 py-3.5 text-sm font-bold text-white outline-none transition-colors focus:border-[#a855f7]"
-                >
-                  {TRADING_PACKAGES.map((pkg) => (
-                    <option key={pkg.id} value={pkg.id}>
-                      {pkg.selectValue}
-                      {pkg.featured ? ' — الأكثر طلباً' : ''}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {/* Financial Qualification Budget Question (Radio Group) */}
+              <fieldset className="mt-5">
+                <legend className="text-sm font-extrabold leading-relaxed text-white">
+                  ما الميزانية التي خصصتها حالياً للاستثمار في تطوير مهاراتك وبدء خطتك؟
+                </legend>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  هذا السؤال يساعدنا على تجهيز الخطة الأنسب لوضعك قبل المكالمة الاستشارية.
+                </p>
+
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {BUDGET_OPTIONS.map((option) => {
+                    const isSelected = values.budget === option;
+                    return (
+                      <label
+                        key={option}
+                        className={`flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-bold transition-colors duration-150 ${
+                          isSelected
+                            ? 'border-[#22c55e] bg-[#22c55e]/12 text-white'
+                            : errors.budget
+                              ? 'border-rose-400/70 bg-[#0f0a1e] text-slate-200 hover:border-white/30'
+                              : 'border-white/15 bg-[#0f0a1e] text-slate-200 hover:border-[#a855f7]/70'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="budget"
+                          value={option}
+                          checked={isSelected}
+                          onChange={(e) => handleChange('budget', e.target.value)}
+                          className="h-4 w-4 shrink-0 accent-[#22c55e]"
+                        />
+                        <span className="leading-snug tabular-nums">{option}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+
+                {errors.budget && (
+                  <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-rose-300">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.budget}</span>
+                  </p>
+                )}
+              </fieldset>
 
               {submitError && (
                 <div
@@ -423,7 +437,7 @@ export function RegistrationForm({
                     <span>جاري إرسال بياناتك...</span>
                   </>
                 ) : (
-                  <span>إرسال البيانات والتواصل عبر واتساب</span>
+                  <span>احجز مكالمتك الاستشارية الآن</span>
                 )}
               </button>
             </form>

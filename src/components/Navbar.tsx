@@ -8,8 +8,8 @@ interface NavbarProps {
 const NAV_LINKS = [
   { href: '#story', label: 'القصّة' },
   { href: '#system', label: 'النظام' },
-  { href: '#packages', label: 'الباقات' },
-  { href: '#register', label: 'سجل الآن' },
+  { href: '#testimonials', label: 'تجارب المتدربين' },
+  { href: '#register', label: 'احجز مكالمتك' },
 ];
 
 export function Navbar({ onStartClick }: NavbarProps) {
@@ -47,7 +47,7 @@ export function Navbar({ onStartClick }: NavbarProps) {
             onClick={onStartClick}
             className="min-h-[42px] rounded-full bg-[#22c55e] px-5 py-2 text-sm font-black text-[#08060e] transition-opacity duration-150 hover:opacity-90 cursor-pointer whitespace-nowrap shrink-0"
           >
-            ابدأ الآن
+            احجز مكالمتك
           </button>
 
           <button

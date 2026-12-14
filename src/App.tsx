@@ -1,26 +1,17 @@
-import { useState } from 'react';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { PackagesSection } from './components/PackagesSection';
 import { RegistrationForm } from './components/RegistrationForm';
 import { StorySection } from './components/StorySection';
 import { SystemStepsSection } from './components/SystemStepsSection';
-import type { PackageId } from './data/coachingData';
+import { TestimonialsSection } from './components/TestimonialsSection';
 
 export default function App() {
-  const [selectedPackage, setSelectedPackage] = useState<PackageId>('complete');
-
   const scrollToRegister = () => {
     const el = document.getElementById('register');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  };
-
-  const handleSelectPackage = (pkgId: PackageId) => {
-    setSelectedPackage(pkgId);
-    scrollToRegister();
   };
 
   return (
@@ -30,14 +21,8 @@ export default function App() {
         <HeroSection onPrimaryAction={scrollToRegister} />
         <StorySection />
         <SystemStepsSection />
-        <PackagesSection
-          selectedPackage={selectedPackage}
-          onSelectPackage={handleSelectPackage}
-        />
-        <RegistrationForm
-          selectedPackage={selectedPackage}
-          onPackageChange={setSelectedPackage}
-        />
+        <TestimonialsSection onBookCall={scrollToRegister} />
+        <RegistrationForm />
         <Footer />
       </main>
     </div>
