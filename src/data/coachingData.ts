@@ -199,8 +199,8 @@ export const EXPERIENCE_OPTIONS = [
 ] as const;
 
 export const BUDGET_OPTIONS = [
-  'أقل من 500$',
-  '500$',
-  '1,000$',
-  'أكثر من 2,000$',
+  'أكثر من 2000$',
+  'أكثر من 1000$',
+  'أكثر من 500$',
+  'أقل من 300$',
 ] as const;

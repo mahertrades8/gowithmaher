@@ -476,7 +476,7 @@ export function RegistrationForm() {
                   htmlFor="reg-budget"
                   className="mb-2 block text-sm font-extrabold leading-relaxed text-white"
                 >
-                  ما الميزانية التي خصصتها حالياً للاستثمار في تطوير مهاراتك وبدء خطتك؟{' '}
+                  كم الميزانية المتاحة عندك حالياً للاستثمار في تطوير دخلك/مهارتك والبدء بشكل جدي؟{' '}
                   <span className="text-rose-400" aria-hidden="true">*</span>
                 </label>
 
