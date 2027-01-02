@@ -1,5 +1,7 @@
+import { CommunityResultsSection } from './components/CommunityResultsSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
+import { GoOsSection } from './components/GoOsSection';
 import { HeroSection } from './components/HeroSection';
 import { HowWeWorkSection } from './components/HowWeWorkSection';
 import { Navbar } from './components/Navbar';
@@ -25,6 +27,8 @@ export default function App() {
         <SystemStepsSection />
         <HowWeWorkSection />
         <TestimonialsSection onBookCall={scrollToRegister} />
+        <GoOsSection />
+        <CommunityResultsSection />
         <FaqSection />
         <RegistrationForm />
         <Footer />
