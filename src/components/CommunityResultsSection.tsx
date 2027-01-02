@@ -85,11 +85,18 @@ const COMMUNITY_RESULTS: CommunityResultItem[] = [
 export function CommunityResultsSection() {
   const [activeCategory, setActiveCategory] = useState<ResultCategory>('الكل');
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const dragStateRef = useRef({
+    active: false,
+    startX: 0,
+    startScrollLeft: 0,
+    moved: false,
+  });
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'الكل') return COMMUNITY_RESULTS;
@@ -146,8 +153,7 @@ export function CommunityResultsSection() {
     if (container && card) {
       const containerRect = container.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
-      const delta =
-        cardRect.left + cardRect.width / 2 - (containerRect.left + containerRect.width / 2);
+      const delta = cardRect.right - containerRect.right;
       container.scrollBy({ left: delta, behavior: 'smooth' });
     }
   };
@@ -156,18 +162,14 @@ export function CommunityResultsSection() {
     const container = sliderRef.current;
     if (!container) return;
 
-    const containerRect = container.getBoundingClientRect();
-    const containerCenter = containerRect.left + containerRect.width / 2;
-
+    const containerRight = container.getBoundingClientRect().right;
     let closestIndex = 0;
     let smallestDistance = Number.POSITIVE_INFINITY;
 
     for (let i = 0; i < filteredItems.length; i += 1) {
       const card = cardRefs.current[i];
       if (!card) continue;
-      const rect = card.getBoundingClientRect();
-      const cardCenter = rect.left + rect.width / 2;
-      const distance = Math.abs(cardCenter - containerCenter);
+      const distance = Math.abs(card.getBoundingClientRect().right - containerRight);
       if (distance < smallestDistance) {
         smallestDistance = distance;
         closestIndex = i;
@@ -175,6 +177,44 @@ export function CommunityResultsSection() {
     }
 
     setActiveSlide(closestIndex);
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const container = sliderRef.current;
+    if (!container || e.button !== 0) return;
+
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: container.scrollLeft,
+      moved: false,
+    };
+    setIsDragging(true);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const container = sliderRef.current;
+    if (!container || !dragStateRef.current.active) return;
+
+    const dx = e.clientX - dragStateRef.current.startX;
+    if (Math.abs(dx) > 6) {
+      dragStateRef.current.moved = true;
+    }
+    container.scrollLeft = dragStateRef.current.startScrollLeft - dx;
+  };
+
+  const finishDrag = () => {
+    if (!dragStateRef.current.active) return;
+    dragStateRef.current.active = false;
+    setIsDragging(false);
+  };
+
+  const handleCardClick = (index: number) => {
+    if (dragStateRef.current.moved) {
+      dragStateRef.current.moved = false;
+      return;
+    }
+    setLightboxIndex(index);
   };
 
   const scrollToRegister = () => {
@@ -188,7 +228,7 @@ export function CommunityResultsSection() {
     <section
       id="community-results"
       dir="rtl"
-      className="border-t border-white/10 bg-[#08060e] py-16 md:py-24"
+      className="scroll-mt-24 border-t border-white/10 bg-[#08060e] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1120px] px-5 md:px-8">
         {/* Section Header */}
@@ -208,8 +248,8 @@ export function CommunityResultsSection() {
           </p>
         </div>
 
-        {/* Filter Tabs + Desktop Carousel Controls */}
-        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        {/* Filter Tabs */}
+        <div className="mt-8">
           <div
             role="tablist"
             aria-label="تصفية النتائج حسب الفئة"
@@ -235,35 +275,22 @@ export function CommunityResultsSection() {
               );
             })}
           </div>
-
-          {/* Desktop prev/next arrows */}
-          <div className="hidden items-center gap-2 md:flex shrink-0">
-            <button
-              type="button"
-              onClick={() => scrollToSlide(activeSlide - 1)}
-              disabled={activeSlide === 0}
-              aria-label="النتيجة السابقة"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#130b24] text-white transition-colors hover:border-[#22c55e] hover:text-[#22c55e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSlide(activeSlide + 1)}
-              disabled={activeSlide >= filteredItems.length - 1}
-              aria-label="النتيجة التالية"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#130b24] text-white transition-colors hover:border-[#22c55e] hover:text-[#22c55e] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-          </div>
         </div>
 
-        {/* Smooth Horizontal Carousel with Mobile Scroll-Snap */}
+        {/* Smooth Horizontal Carousel with RTL Scroll-Snap */}
         <div
           ref={sliderRef}
           onScroll={handleSliderScroll}
-          className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={finishDrag}
+          onMouseLeave={finishDrag}
+          aria-label="معرض نتائج المجتمع"
+          className={`mt-6 flex gap-5 overflow-x-auto pb-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            isDragging
+              ? 'cursor-grabbing snap-none scroll-auto'
+              : 'cursor-grab snap-x snap-mandatory scroll-smooth'
+          }`}
         >
           {filteredItems.map((item, idx) => {
             const hasFailed = Boolean(failedImages[item.id]);
@@ -274,14 +301,14 @@ export function CommunityResultsSection() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className="flex w-[84vw] max-w-[348px] shrink-0 snap-center flex-col overflow-hidden rounded-[20px] border border-white/10 bg-[#130b24] transition-colors duration-150 hover:border-[#7c3aed]/70 sm:w-[340px] lg:w-[350px]"
+                className="flex w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-white/10 bg-[#130b24] transition-colors duration-150 hover:border-[#7c3aed]/70 sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]"
               >
-                {/* Clickable aspect-[4/5] preview image */}
+                {/* Clickable aspect-[4/5] uncropped preview image */}
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(idx)}
+                  onClick={() => handleCardClick(idx)}
                   aria-label={`تكبير ${item.title} — ${item.metricBadge}`}
-                  className="group relative aspect-[4/5] w-full overflow-hidden bg-[#0a0712] text-right cursor-pointer focus-visible:ring-2 focus-visible:ring-[#22c55e]"
+                  className="group relative aspect-[4/5] w-full overflow-hidden bg-[#0a0712] p-1.5 text-right cursor-pointer focus-visible:ring-2 focus-visible:ring-[#22c55e]"
                 >
                   {!hasFailed ? (
                     <img
@@ -290,13 +317,14 @@ export function CommunityResultsSection() {
                       referrerPolicy="no-referrer"
                       loading="lazy"
                       decoding="async"
+                      draggable={false}
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [item.id]: true }))
                       }
-                      className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
+                      className="h-full w-full rounded-xl object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-[#1a0f2e] to-[#08060e] p-6 text-center">
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#1a0f2e] to-[#08060e] p-6 text-center">
                       <TrendingUp className="h-10 w-10 text-[#22c55e]" aria-hidden="true" />
                       <p className="mt-3 text-base font-extrabold text-white">{item.title}</p>
                       <p className="mt-1 font-brand text-sm font-black text-[#22c55e]">

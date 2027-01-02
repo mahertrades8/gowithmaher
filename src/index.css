@@ -25,6 +25,11 @@
     outline: 2px solid #22c55e;
     outline-offset: 2px;
   }
+
+  section[id],
+  [id="results"] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 .font-brand {
